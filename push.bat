@@ -17,6 +17,9 @@ echo.
 echo 1. When prompted for Username: Enter your GitHub username.
 echo 2. When prompted for Password: Paste your Personal Access Token (PAT).
 echo.
+echo >> TIP: When you paste the token, nothing will appear on screen (no dots or stars). 
+echo >> THIS IS NORMAL. Just paste it and press Enter.
+echo.
 git push -u origin main
 
 if %ERRORLEVEL% EQU 0 (
