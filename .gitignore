@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Database
+instance/
+*.db
+
+# PDFs and Uploads
+uploads/
+contracts/
+static/temp_previews/
+
+# OS
+.DS_Store
+Thumbs.db

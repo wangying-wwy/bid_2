@@ -49,10 +49,31 @@ py -3.11 app.py
     -   勾选需要输出的项目。
     -   预览并点击“下载 Word 文档”。
 
-## 目录结构
-- `app.py`: 后端核心逻辑
-- `database.py`: 数据库模型
-- `ocr_utils.py`: PDF处理与OCR工具
-- `doc_generator.py`: Word文档生成器
-- `templates/`: 前端页面模板
-- `static/`: 静态资源（CSS, JS）
+## 部署及工作流指南
+
+### 1. 环境变量配置
+项目使用环境变量进行配置。在部署前，请参考 `.env.example` 文件创建一个 `.env` 文件，并填写必要的信息：
+- `SECRET_KEY`: 用于加密 session 的密钥。
+- `FLASK_APP`: 设置为 `app.py`。
+
+### 2. GitHub 工作流
+本仓库已配置 GitHub Actions 工作流（`.github/workflows/main.yml`），在您推送代码到 `main` 或 `master` 分支时会自动执行：
+- **环境检查**: 自动安装 Python 3.11 并安装所有依赖。
+- **安全扫描**: 自动扫描代码中是否包含硬编码的 API 密匙（仅作为辅助手段，请在上传前自行检查）。
+- **构建校验**: 确保代码可以正确运行。
+
+### 3. 发布流程
+1. **新建仓库**: 在 GitHub 上创建一个名为 `bid_2` 的新仓库。
+2. **关联远程仓库**:
+   ```bash
+   git remote add origin https://github.com/您的用户名/bid_2.git
+   ```
+3. **推送代码**:
+   ```bash
+   git branch -M main
+   git push -u origin main
+   ```
+
+## 安全提示
+- **严禁** 将包含 `API_KEY` 或个人密码的代码上传到仓库。
+- **严禁** 将真实的 `.env` 文件、`.db` 数据库文件或敏感合同 PDF 文件推送到远程仓库。项目中的 `.gitignore` 已默认排除这些文件。
