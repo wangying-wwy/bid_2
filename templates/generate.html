@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>文件生成与预览 - 投标业绩管理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <a href="/" class="back-link">返回首页</a>
+    <div class="container">
+        <header>
+            <h1>文件生成与预览</h1>
+        </header>
+
+        <div class="upload-section">
+            <h2>1. 业绩一览表预览
+                <button id="runOcrBtn" class="btn"
+                    style="font-size: 0.9rem; margin-left: 20px; background-color: #e67e22;">执行深度OCR解析</button>
+            </h2>
+            <div id="ocrStatus" style="display:none; color: #d35400; margin-bottom: 10px; font-weight: bold;">
+                正在执行OCR解析，这可能需要几十秒，请稍候...
+            </div>
+            <div style="overflow-x: auto;">
+                <table id="previewTable">
+                    <thead>
+                        <tr>
+                            <th>项目单位</th>
+                            <th>项目名称</th>
+                            <th>项目规模</th>
+                            <th>服务周期</th>
+                            <th>合同价格(万元)</th>
+                            <th>服务质量</th>
+                        </tr>
+                    </thead>
+                    <tbody id="previewBody">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="upload-section">
+            <h2>2. 合同佐证材料预览</h2>
+            <div id="imagePreviewContainer" class="card-grid">
+                <!-- Images filled by JS -->
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <button id="downloadBtn" class="btn" style="font-size: 1.2rem; padding: 1rem 2rem;">下载 Word 文档
+                (.docx)</button>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

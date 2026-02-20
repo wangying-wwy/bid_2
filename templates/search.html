@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>相关项目搜索 - 投标业绩管理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <a href="/" class="back-link">返回首页</a>
+    <div class="container">
+        <header>
+            <h1>相关项目搜索</h1>
+        </header>
+
+        <div class="upload-section">
+            <form id="searchForm">
+                <div class="form-group">
+                    <label>输入项目类型</label>
+                    <input type="text" id="projectType" name="project_type" placeholder="例如：软件开发、工程咨询..." required>
+                </div>
+                <button type="submit" class="btn">搜索近三年完工项目</button>
+            </form>
+        </div>
+
+        <div class="upload-section" id="resultsSection" style="display:none;">
+            <h2>搜索结果</h2>
+            <form id="selectionForm" action="/generate" method="GET">
+                <!-- Note: In a real SPA we might verify selection first, here simple form submission to next page is easier for now, 
+                     but we need to pass IDs. Better to use JS to collect IDs and redirect. -->
+                <table id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th width="50">选择</th>
+                            <th>项目编号</th>
+                            <th>项目名称</th>
+                            <th>开始时间</th>
+                            <th>结束时间</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows injected by JS -->
+                    </tbody>
+                </table>
+                <br>
+                <button type="button" id="nextBtn" class="btn">生成预览 &raquo;</button>
+            </form>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

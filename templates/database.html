@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>项目数据库 - 投标业绩管理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <a href="/" class="back-link">返回首页</a>
+    <div class="container">
+        <header>
+            <h1>项目数据库管理</h1>
+        </header>
+
+        <div class="upload-section">
+            <h2>1. 项目基础数据上传 (Excel)</h2>
+            <div style="margin-bottom: 1rem;">
+                <a href="/api/download_template" class="btn btn-secondary" style="font-size: 0.9rem;">⬇ 下载标准Excel模板</a>
+            </div>
+            <form id="excelForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>选择Excel文件 (.xlsx, .xls)</label>
+                    <input type="file" name="file" accept=".xlsx, .xls" required>
+                </div>
+                <button type="submit" class="btn">上传并解析</button>
+                <div id="excel-loader" class="loader"></div>
+            </form>
+            <div id="excel-result" class="message"></div>
+        </div>
+
+        <div class="upload-section">
+            <h2>2. 投标合同上传 (PDF)</h2>
+            <p class="hint">文件名格式建议：项目编号+项目名称.pdf</p>
+            <form id="pdfForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>选择PDF合同文件 (支持多选)</label>
+                    <input type="file" name="files" accept=".pdf" multiple required>
+                </div>
+                <button type="submit" class="btn">批量上传处理</button>
+                <div id="pdf-loader" class="loader"></div>
+            </form>
+            <div id="pdf-result" class="message"></div>
+        </div>
+
+        <div class="upload-section">
+            <h2>现有项目列表</h2>
+            <div id="project-list">
+                <!-- Data will be loaded via JS -->
+                <p>加载中...</p>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
