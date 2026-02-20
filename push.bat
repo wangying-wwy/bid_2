@@ -1,24 +1,21 @@
 @echo off
-title GitHub Push Tool (PAT Edition) - bid_2
+title GitHub Push Tool (Clean Refresh) - bid_2
 echo ======================================================
 echo           Project: bid_2 - GitHub Initial Push
 echo ======================================================
 echo.
-echo [IMPORTANT] GitHub requires a Personal Access Token (PAT) instead of a password.
+echo [1/3] Clearing old credentials...
+git credential-manager clear https://github.com
 echo.
-echo Step 1: Staging files...
+echo [2/3] Adding changes...
 git add .
+git commit -m "Deployment setup: repository and workflow"
 echo.
-echo Step 2: Committing locally...
-git commit -m "Deployment setup: security cleanup and workflow"
+echo [3/3] Pushing to GitHub (main branch)...
 echo.
-echo Step 3: Pushing to GitHub...
-echo.
-echo 1. When prompted for Username: Enter your GitHub username.
-echo 2. When prompted for Password: Paste your Personal Access Token (PAT).
-echo.
-echo >> TIP: When you paste the token, nothing will appear on screen (no dots or stars). 
-echo >> THIS IS NORMAL. Just paste it and press Enter.
+echo >> USE YOUR PERSONAL ACCESS TOKEN (PAT) AS THE PASSWORD.
+echo >> Username: wangying-wwy
+echo >> Password: (Paste your PAT here - it will be invisible)
 echo.
 git push -u origin main
 
@@ -27,10 +24,9 @@ if %ERRORLEVEL% EQU 0 (
     echo [SUCCESS] Push completed successfully!
 ) else (
     echo.
-    echo [ERROR] Push failed. 
-    echo Please ensure you used your Personal Access Token as the password.
+    echo [FAIL] Authentication failed again. 
+    echo Please ensure your PAT has 'repo' permissions.
 )
 
 echo.
-echo Press any key to close...
-pause > nul
+pause
