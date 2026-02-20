@@ -1,30 +1,33 @@
 @echo off
-title GitHub Push Tool - bid_2
+title GitHub Push Tool (PAT Edition) - bid_2
 echo ======================================================
 echo           Project: bid_2 - GitHub Initial Push
 echo ======================================================
 echo.
-echo Step 1: Staging all files...
+echo [IMPORTANT] GitHub requires a Personal Access Token (PAT) instead of a password.
+echo.
+echo Step 1: Staging files...
 git add .
 echo.
 echo Step 2: Committing locally...
 git commit -m "Deployment setup: security cleanup and workflow"
 echo.
-echo Step 3: Pushing to GitHub (main branch)...
-echo ** NOTE: If a login window pops up, please complete the login. **
+echo Step 3: Pushing to GitHub...
+echo.
+echo 1. When prompted for Username: Enter your GitHub username.
+echo 2. When prompted for Password: Paste your Personal Access Token (PAT).
 echo.
 git push -u origin main
 
 if %ERRORLEVEL% EQU 0 (
     echo.
     echo [SUCCESS] Push completed successfully!
-    echo You can now check your GitHub repo.
 ) else (
     echo.
     echo [ERROR] Push failed. 
-    echo Please make sure you have Git installed and are logged in.
+    echo Please ensure you used your Personal Access Token as the password.
 )
 
 echo.
-echo Press any key to close this window...
+echo Press any key to close...
 pause > nul
