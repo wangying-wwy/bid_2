@@ -1,4 +1,5 @@
 import os
+from dotenv import load_dotenv
 from flask import Flask, render_template, request, jsonify, send_file
 from database import db, init_db, Project, Contract
 from datetime import datetime, timedelta, date
@@ -7,12 +8,21 @@ from io import BytesIO
 from ocr_utils import extract_contract_info, extract_contract_images
 from doc_generator import generate_bid_document
 
+load_dotenv() # Load variables from .env if present
+
 app = Flask(__name__)
-# Configure SQLite database
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///bid_database.db'
+
+# Basic Flask Configuration
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-key-please-change-in-production')
+
+# Database Configuration
+# Default to SQLite but allow override via DATABASE_URL
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///bid_database.db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-app.config['UPLOAD_FOLDER'] = 'uploads'
-app.config['CONTRACT_FOLDER'] = 'contracts'
+
+# Folder Configurations
+app.config['UPLOAD_FOLDER'] = os.environ.get('UPLOAD_FOLDER', 'uploads')
+app.config['CONTRACT_FOLDER'] = os.environ.get('CONTRACT_FOLDER', 'contracts')
 
 # Ensure upload directories exist
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
