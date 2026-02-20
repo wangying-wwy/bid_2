@@ -57,7 +57,7 @@ py -3.11 app.py
 - `FLASK_APP`: 设置为 `app.py`。
 
 ### 2. GitHub 工作流
-本仓库已配置 GitHub Actions 工作流（`.github/workflows/main.yml`），在您推送代码到 `main` 或 `master` 分支时会自动执行：
+本仓库已配置 GitHub Actions 工作流（`.github/workflows/deploy.yml`），在您推送代码到 `main` 分支时会自动执行：
 - **环境检查**: 自动安装 Python 3.11 并安装所有依赖。
 - **安全扫描**: 自动扫描代码中是否包含硬编码的 API 密匙（仅作为辅助手段，请在上传前自行检查）。
 - **构建校验**: 确保代码可以正确运行。

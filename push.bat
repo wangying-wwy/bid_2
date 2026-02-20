@@ -1,0 +1,3 @@
+echo Start pushing...
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Write-Host 'Running PowerShell script...'; & './safe_push.ps1'"
+pause
